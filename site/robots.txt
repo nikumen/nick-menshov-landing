@@ -36,4 +36,4 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-Sitemap: https://nikumen.github.io/nick-menshov-landing/sitemap.xml
+Sitemap: https://nickmenshov.ru/sitemap.xml
