@@ -86,6 +86,20 @@
 <!-- Noto Serif JP subset: only glyphs used on the page (音 日本語 ニック・メンショフ) -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&text=%E9%9F%B3%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%83%8B%E3%83%83%E3%82%AF%E3%83%BB%E3%83%A1%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%95%C2%B7%20&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/main.css?v=15" />
+<style>
+/* Full video player: artwork and original aspect ratio are never cropped. */
+.pf-dialog { position:fixed; inset:0; margin:auto; width:min(94vw,1120px); max-width:none; max-height:94vh; max-height:94dvh; padding:12px; box-sizing:border-box; border:1px solid var(--hair); border-radius:5px; background:var(--ink); color:var(--fg); overflow:auto; }
+.pf-dialog::backdrop { background:rgba(0,0,0,.88); }
+.pf-dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px; }
+.pf-dialog-head h2 { font:600 0.85rem/1.3 Archivo,system-ui,sans-serif; margin:0; }
+.pf-dialog-close,.pf-dialog-retry { font:inherit; border:1px solid var(--hair); background:var(--ink-2); color:var(--fg); border-radius:4px; cursor:pointer; padding:8px 12px; }
+.pf-dialog-close { flex-shrink:0; width:44px; height:44px; padding:0; font-size:26px; line-height:1; }
+.pf-dialog-close:focus-visible,.pf-dialog-retry:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.pf-dialog video { display:block; width:100%; height:auto; max-height:calc(94vh - 88px); max-height:calc(94dvh - 88px); min-height:0; object-fit:contain; background:#000; margin:auto; }
+.pf-dialog [hidden] { display:none !important; }
+.pf-dialog p { margin:10px 0 0; font-size:0.85rem; }
+body.pf-dialog-open { overflow:hidden; }
+</style>
 </head>
 <body>
 <a href="#about" class="skip-link">Перейти к содержимому</a>
@@ -295,39 +309,39 @@
          ритм тёплое-красное ↔ ч/б, портретные перебиваются широкими, закрытие — лицо крупно. -->
     <div class="pf-part rv">
       <span class="pf-kicker">Видео</span>
-      <span class="pf-note">Листайте вбок · клик включает звук</span>
+      <span class="pf-note">Листайте вбок · откройте полное видео со звуком</span>
     </div>
     <div class="pf-strip" tabindex="0" role="group" aria-label="Видео с площадок, горизонтальная лента">
-      <button class="pf-item wide" data-type="video" aria-label="Фрагмент со сцены: большая площадка. Клик: воспроизведение со звуком">
+      <button class="pf-item wide" data-type="video" data-full="media/full-reel7.mp4" aria-haspopup="dialog" aria-label="Видео со сцены: большая площадка. Открыть полное видео со звуком">
         <video src="media/reel7.mp4" muted loop playsinline preload="none" poster="media/poster-reel7.jpg" width="1280" height="720"></video>
         <span class="pf-mark" aria-hidden="true">▶</span>
       </button>
-      <button class="pf-item tall" data-type="video" aria-label="Фрагмент: за пультом. Клик: со звуком">
+      <button class="pf-item tall" data-type="video" data-full="media/full-reel1.mp4" aria-haspopup="dialog" aria-label="Видео: за пультом. Открыть полное видео со звуком">
         <video src="media/reel1.mp4" muted loop playsinline preload="none" poster="media/poster-reel1.jpg" width="630" height="980"></video>
         <span class="pf-mark" aria-hidden="true">▶</span>
       </button>
-      <button class="pf-item tall" data-type="video" aria-label="Фрагмент: танцпол. Клик: со звуком">
+      <button class="pf-item tall" data-type="video" data-full="media/full-reel2.mp4" aria-haspopup="dialog" aria-label="Видео: танцпол. Открыть полное видео со звуком">
         <video src="media/reel2.mp4" muted loop playsinline preload="none" poster="media/poster-reel2.jpg" width="630" height="980"></video>
         <span class="pf-mark" aria-hidden="true">▶</span>
       </button>
-      <button class="pf-item sq" data-type="video" aria-label="Фрагмент сета. Клик: со звуком">
+      <button class="pf-item sq" data-type="video" data-full="media/full-reel4.mp4" aria-haspopup="dialog" aria-label="Видео сета. Открыть полное видео со звуком">
         <video src="media/reel4.mp4" muted loop playsinline preload="none" poster="media/poster-reel4.jpg" width="980" height="980"></video>
         <span class="pf-mark" aria-hidden="true">▶</span>
       </button>
-      <button class="pf-item tall" data-type="video" aria-label="Фрагмент: зал. Клик: со звуком">
+      <button class="pf-item tall" data-type="video" data-full="media/full-reel3.mp4" aria-haspopup="dialog" aria-label="Видео: зал. Открыть полное видео со звуком">
         <video src="media/reel3.mp4" muted loop playsinline preload="none" poster="media/poster-reel3.jpg" width="630" height="980"></video>
         <span class="pf-mark" aria-hidden="true">▶</span>
       </button>
-      <button class="pf-item tall" data-type="video" aria-label="Фрагмент вечера. Клик: со звуком">
+      <button class="pf-item tall" data-type="video" data-full="media/full-reel5.mp4" aria-haspopup="dialog" aria-label="Видео вечера. Открыть полное видео со звуком">
         <video src="media/reel5.mp4" muted loop playsinline preload="none" poster="media/poster-reel5.jpg" width="630" height="980"></video>
         <span class="pf-mark" aria-hidden="true">▶</span>
       </button>
-      <button class="pf-item tall" data-type="video" aria-label="Фрагмент с площадки. Клик: со звуком">
+      <button class="pf-item tall" data-type="video" data-full="media/full-reel6.mp4" aria-haspopup="dialog" aria-label="Видео с площадки. Открыть полное видео со звуком">
         <video src="media/reel6.mp4" muted loop playsinline preload="none" poster="media/poster-reel6.jpg" width="630" height="980"></video>
         <span class="pf-mark" aria-hidden="true">▶</span>
       </button>
-      <button class="pf-item tall" data-type="video" aria-label="Фрагмент: площадка. Клик: со звуком">
-        <video src="media/reel8.mp4" muted loop playsinline preload="none" poster="media/poster-reel8.jpg" width="630" height="980"></video>
+      <button class="pf-item tall" data-type="video" data-full="media/full-reel8.mp4" aria-haspopup="dialog" aria-label="Видео: площадка. Открыть полное видео со звуком">
+        <video src="media/portfolio-reel8.mp4" muted loop playsinline preload="none" poster="media/poster-portfolio-reel8.jpg" width="630" height="980"></video>
         <span class="pf-mark" aria-hidden="true">▶</span>
       </button>
     </div>
@@ -645,6 +659,14 @@
   </div>
 </section>
 </main>
+<dialog id="pfDialog" class="pf-dialog" aria-labelledby="pfDialogTitle">
+  <div class="pf-dialog-head">
+    <h2 id="pfDialogTitle">Видео</h2>
+    <button type="button" class="pf-dialog-close" aria-label="Закрыть видео" autofocus>×</button>
+  </div>
+  <video id="pfFullVideo" controls playsinline preload="none" aria-label="Полная версия видео"></video>
+  <p id="pfVideoError" role="status" hidden>Не удалось загрузить видео. <button type="button" class="pf-dialog-retry">Повторить</button></p>
+</dialog>
 
 <!-- ===== FOOTER ===== -->
 <footer class="footer">
@@ -681,6 +703,6 @@
   </div>
 </div>
 
-<script src="assets/js/main.js?v=5"></script>
+<script src="assets/js/main-portfolio.js?v=1"></script>
 </body>
 </html>
